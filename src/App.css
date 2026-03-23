@@ -1,0 +1,38 @@
+/* Custom styles for goodlife app */
+#root {
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  max-width: none;
+}
+
+/* ── Hero meteor shooting stars (matches real site exactly) ──────── */
+@keyframes meteorShoot {
+  0%   { transform: rotate(22.6deg) translateX(0px);                   opacity: 0; }
+  8%   { opacity: 1; }
+  82%  { opacity: 1; }
+  100% { transform: rotate(22.6deg) translateX(calc(100vw + 500px));   opacity: 0; }
+}
+
+.meteor {
+  position: absolute;
+  height: 1px;
+  border-radius: 2px;
+  pointer-events: none;
+  will-change: transform;
+  transform-origin: 0 50%;
+  background: linear-gradient(270deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 100%);
+  animation: meteorShoot var(--dur, 3.2s) ease-in var(--delay, 0s) infinite;
+}
+.meteor-glow {
+  position: absolute;
+  right: 0;
+  top: -1px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background-color: rgba(255,255,255,0.2);
+  box-shadow: 0px 0px 6px 1px rgba(255,255,255,0.6);
+}
